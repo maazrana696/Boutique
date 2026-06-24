@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bella Boutique — Curated Fashion in Timișoara</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F7F1ED;
+    --ink:#2B2422;
+    --accent:#A85C4D;
+    --tan:#C9A688;
+    --muted:#8A7968;
+    --line: rgba(43,36,34,0.12);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none;}
+  .display{font-family:'Fraunces',serif;}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    display:flex; justify-content:space-between; align-items:center;
+    padding:28px 6%;
+    background:rgba(247,241,237,0.85);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid transparent;
+    transition:border-color .3s;
+  }
+  nav.scrolled{border-bottom-color:var(--line);}
+  .brand{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:1.3rem;
+    letter-spacing:0.01em;
+  }
+  .navlinks{display:flex; gap:36px; font-size:0.92rem; letter-spacing:0.02em;}
+  .navlinks a{position:relative; padding-bottom:4px;}
+  .navlinks a::after{
+    content:''; position:absolute; left:0; bottom:0; width:0; height:1px;
+    background:var(--accent); transition:width .25s;
+  }
+  .navlinks a:hover::after{width:100%;}
+  .navcta{
+    border:1px solid var(--ink); padding:10px 22px; border-radius:2px;
+    font-size:0.85rem; letter-spacing:0.03em;
+    transition:background .25s, color .25s;
+  }
+  .navcta:hover{background:var(--ink); color:var(--bg);}
+  @media(max-width:768px){ .navlinks{display:none;} }
+
+  /* ---------- HERO : diagonal fold ---------- */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    padding:140px 6% 80px;
+    overflow:hidden;
+  }
+  .hero-fold{
+    position:absolute; top:0; right:0; height:100%; width:46%;
+    background: linear-gradient(160deg, var(--tan) 0%, var(--accent) 100%);
+    clip-path: polygon(28% 0, 100% 0, 100% 100%, 0% 100%);
+  }
+  .hero-fold::before{
+    content:'';
+    position:absolute; inset:0;
+    background-image: radial-gradient(circle at 30% 20%, rgba(255,255,255,0.18), transparent 50%),
+                       radial-gradient(circle at 70% 80%, rgba(0,0,0,0.12), transparent 60%);
+    z-index:1;
+  }
+  .hero-fold img{
+    position:absolute; inset:0; width:100%; height:100%;
+    object-fit:cover; object-position:center top;
+    mix-blend-mode:multiply; opacity:0.55;
+  }
+  .hero-fold .tag{
+    position:absolute; bottom:60px; left:50%;
+    color:#fff; font-size:0.78rem; letter-spacing:0.12em; text-transform:uppercase;
+    writing-mode:vertical-rl;
+    opacity:0.85;
+  }
+  .hero-content{
+    position:relative; z-index:2; max-width:640px;
+  }
+  .eyebrow{
+    font-size:0.82rem; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--accent); margin-bottom:22px; display:block; font-weight:600;
+  }
+  .hero h1{
+    font-size:clamp(2.6rem, 5.5vw, 4.6rem);
+    font-weight:500;
+    line-height:1.04;
+    letter-spacing:-0.01em;
+    margin-bottom:26px;
+  }
+  .hero h1 em{font-style:italic; color:var(--accent); font-weight:400;}
+  .hero p{
+    font-size:1.08rem; color:var(--muted); max-width:460px; line-height:1.6;
+    margin-bottom:38px;
+  }
+  .hero-actions{display:flex; gap:18px; align-items:center;}
+  .btn-primary{
+    background:var(--ink); color:var(--bg); padding:15px 30px;
+    border-radius:2px; font-size:0.92rem; letter-spacing:0.02em;
+    display:inline-flex; align-items:center; gap:10px;
+    transition:transform .25s, background .25s;
+  }
+  .btn-primary:hover{background:var(--accent); transform:translateY(-2px);}
+  .btn-ghost{
+    font-size:0.92rem; border-bottom:1px solid var(--ink); padding-bottom:4px;
+    transition:color .2s, border-color .2s;
+  }
+  .btn-ghost:hover{color:var(--accent); border-color:var(--accent);}
+  @media(max-width:768px){
+    .hero-fold{width:100%; height:38%; top:auto; bottom:0; clip-path:polygon(0 18%, 100% 0, 100% 100%, 0 100%);}
+    .hero{min-height:auto; padding-top:120px; flex-direction:column; align-items:flex-start;}
+    .hero-content{padding-bottom:42vw;}
+  }
+
+  /* ---------- MARQUEE STRIP ---------- */
+  .strip{
+    border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+    padding:18px 0; overflow:hidden; white-space:nowrap;
+  }
+  .strip-inner{display:inline-flex; gap:48px; animation:scroll 28s linear infinite;}
+  .strip span{font-family:'Fraunces',serif; font-style:italic; font-size:1rem; color:var(--muted); letter-spacing:0.02em;}
+  @keyframes scroll{ from{transform:translateX(0);} to{transform:translateX(-50%);} }
+
+  /* ---------- SECTION SHELL ---------- */
+  section{padding:120px 6%;}
+  .section-head{max-width:560px; margin-bottom:64px;}
+  .section-head .eyebrow{margin-bottom:18px;}
+  .section-head h2{
+    font-size:clamp(2rem, 3.5vw, 2.8rem); font-weight:500; line-height:1.15;
+  }
+
+  /* ---------- LOOKBOOK GRID ---------- */
+  .lookbook{display:grid; grid-template-columns:repeat(3,1fr); gap:28px;}
+  .look-card{position:relative; aspect-ratio:3/4; border-radius:2px; overflow:hidden; cursor:pointer;}
+  .look-card .swatch{
+    position:absolute; inset:0;
+    transition:transform .6s cubic-bezier(.2,.8,.2,1);
+  }
+  .look-card .swatch img{
+    width:100%; height:100%; object-fit:cover; object-position:center top;
+  }
+  .look-card:hover .swatch{transform:scale(1.06);}
+  .look-card .label{
+    position:absolute; bottom:0; left:0; right:0; padding:22px;
+    background:linear-gradient(to top, rgba(43,36,34,0.65), transparent);
+    color:#fff;
+  }
+  .look-card .label .name{font-family:'Fraunces',serif; font-size:1.15rem; font-style:italic;}
+  .look-card .label .price{font-size:0.82rem; opacity:0.85; margin-top:4px;}
+  @media(max-width:768px){ .lookbook{grid-template-columns:1fr 1fr; gap:14px;} }
+
+  /* ---------- ABOUT / SPLIT ---------- */
+  .split{display:grid; grid-template-columns:0.9fr 1.1fr; gap:80px; align-items:center;}
+  .split-visual{
+    aspect-ratio:4/5; border-radius:2px; position:relative; overflow:hidden;
+    background:linear-gradient(135deg, var(--tan), var(--accent));
+  }
+  .split-visual img{
+    position:absolute; inset:0; width:100%; height:100%;
+    object-fit:cover; object-position:center top;
+  }
+  .split-num{
+    position:absolute; bottom:24px; right:24px; color:#fff; opacity:0.7;
+    font-family:'Fraunces',serif; font-style:italic; font-size:0.9rem;
+  }
+  .stat-row{display:flex; gap:48px; margin-top:42px;}
+  .stat .num{font-family:'Fraunces',serif; font-size:2.4rem; color:var(--accent);}
+  .stat .lab{font-size:0.85rem; color:var(--muted); margin-top:4px;}
+  @media(max-width:900px){ .split{grid-template-columns:1fr; gap:40px;} }
+
+  /* ---------- TESTIMONIAL BAND ---------- */
+  .testimonial-band{
+    background:var(--ink); color:var(--bg);
+    padding:110px 6%; text-align:center;
+    position:relative; overflow:hidden;
+  }
+  .testimonial-band .band-img{
+    position:absolute; inset:0; width:100%; height:100%;
+    object-fit:cover; opacity:0.13;
+  }
+  .testimonial-band blockquote, .testimonial-band cite{position:relative; z-index:1;}
+  .testimonial-band blockquote{
+    font-family:'Fraunces',serif; font-style:italic; font-weight:300;
+    font-size:clamp(1.5rem, 3vw, 2.3rem); max-width:780px; margin:0 auto 28px;
+    line-height:1.4;
+  }
+  .testimonial-band cite{font-size:0.88rem; color:var(--tan); letter-spacing:0.04em;}
+
+  /* ---------- VISIT / CONTACT ---------- */
+  .visit-grid{display:grid; grid-template-columns:1fr 1fr; gap:60px;}
+  .info-line{display:flex; justify-content:space-between; padding:18px 0; border-bottom:1px solid var(--line); font-size:0.95rem;}
+  .info-line .k{color:var(--muted);}
+  .map-block{
+    border-radius:2px; background:var(--tan); aspect-ratio:1/0.8; position:relative; overflow:hidden;
+  }
+  .map-block::before{
+    content:'';
+    position:absolute; inset:0;
+    background-image: repeating-linear-gradient(0deg, rgba(43,36,34,0.06) 0 1px, transparent 1px 32px),
+                       repeating-linear-gradient(90deg, rgba(43,36,34,0.06) 0 1px, transparent 1px 32px);
+  }
+  .map-pin{
+    position:absolute; top:48%; left:52%; width:18px; height:18px; border-radius:50%;
+    background:var(--accent); box-shadow:0 0 0 8px rgba(168,92,77,0.25);
+  }
+  @media(max-width:900px){ .visit-grid{grid-template-columns:1fr;} }
+
+  /* ---------- FOOTER / FINAL CTA ---------- */
+  footer{
+    background:var(--bg); border-top:1px solid var(--line);
+    padding:70px 6% 36px;
+  }
+  .footer-top{display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:24px; margin-bottom:50px;}
+  .footer-top h3{font-family:'Fraunces',serif; font-size:clamp(1.8rem,3vw,2.4rem); font-weight:500; max-width:480px;}
+  .footer-bottom{display:flex; justify-content:space-between; font-size:0.82rem; color:var(--muted); flex-wrap:wrap; gap:10px;}
+  .whatsapp-fab{
+    position:fixed; bottom:28px; right:28px; z-index:200;
+    background:var(--accent); color:#fff; width:56px; height:56px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 8px 24px rgba(168,92,77,0.4);
+    transition:transform .2s;
+  }
+  .whatsapp-fab:hover{transform:scale(1.08);}
+
+  .reveal{opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="brand">Bella Boutique</div>
+  <div class="navlinks">
+    <a href="#colectie">Collection</a>
+    <a href="#povestea">Our Story</a>
+    <a href="#client">Reviews</a>
+    <a href="#vizita">Visit</a>
+  </div>
+  <a href="#vizita" class="navcta">Book a Visit</a>
+</nav>
+
+<header class="hero">
+  <div class="hero-fold">
+    <img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=900&q=80&auto=format&fit=crop" alt="Fashion model in elegant coat">
+    <span class="tag">TIMIȘOARA · EST. 2023</span>
+  </div>
+  <div class="hero-content reveal">
+    <span class="eyebrow">Curated Women's Fashion</span>
+    <h1>Dress for the<br>life you're <em>actually</em><br>living.</h1>
+    <p>Hand-picked pieces for women who want quality and character — not another fast-fashion rack. Visit us on Str. Napoca, or browse the new arrivals below.</p>
+    <div class="hero-actions">
+      <a href="#colectie" class="btn-primary">View the Collection →</a>
+      <a href="#vizita" class="btn-ghost">Get Directions</a>
+    </div>
+  </div>
+</header>
+
+<div class="strip">
+  <div class="strip-inner">
+    <span>NEW ARRIVALS WEEKLY</span><span>★</span>
+    <span>FREE ALTERATIONS IN-STORE</span><span>★</span>
+    <span>LOCALLY STYLED, TIMIȘOARA</span><span>★</span>
+    <span>NEW ARRIVALS WEEKLY</span><span>★</span>
+    <span>FREE ALTERATIONS IN-STORE</span><span>★</span>
+    <span>LOCALLY STYLED, TIMIȘOARA</span><span>★</span>
+  </div>
+</div>
+
+<section id="colectie">
+  <div class="section-head reveal">
+    <span class="eyebrow">This Week</span>
+    <h2>A few favorites from<br>the new collection.</h2>
+  </div>
+  <div class="lookbook">
+    <div class="look-card reveal">
+      <div class="swatch" style="background:linear-gradient(160deg,#D8C3B5,#A85C4D);">
+        <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=600&q=80&auto=format&fit=crop" alt="Editorial Coat">
+      </div>
+      <div class="label"><div class="name">The Editorial Coat</div><div class="price">450 RON</div></div>
+    </div>
+    <div class="look-card reveal">
+      <div class="swatch" style="background:linear-gradient(160deg,#2B2422,#8A7968);">
+        <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600&q=80&auto=format&fit=crop" alt="Evening Slip Dress">
+      </div>
+      <div class="label"><div class="name">Evening Slip Dress</div><div class="price">320 RON</div></div>
+    </div>
+    <div class="look-card reveal">
+      <div class="swatch" style="background:linear-gradient(160deg,#C9A688,#6B4A3E);">
+        <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=600&q=80&auto=format&fit=crop" alt="Tailored Wide-Leg">
+      </div>
+      <div class="label"><div class="name">Tailored Wide-Leg</div><div class="price">280 RON</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="povestea">
+  <div class="split">
+    <div class="split-visual reveal">
+      <img src="https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?w=700&q=80&auto=format&fit=crop" alt="Bella Boutique store interior">
+      <span class="split-num">— Aniela, founder</span>
+    </div>
+    <div class="reveal">
+      <span class="eyebrow">Our Story</span>
+      <h2 class="display" style="font-size:clamp(2rem,3.5vw,2.6rem); font-weight:500; margin-bottom:22px;">Every piece is chosen, not just stocked.</h2>
+      <p style="color:var(--muted); line-height:1.7; max-width:480px;">Bella Boutique started as a single rack of dresses Aniela couldn't find anywhere else in the city. Today it's a full collection — still personally selected, still fitted in-store, still built around the idea that clothes should feel like <em style="font-family:'Fraunces',serif;">you</em>, not a trend.</p>
+      <div class="stat-row">
+        <div class="stat"><div class="num">2+</div><div class="lab">years in Timișoara</div></div>
+        <div class="stat"><div class="num">20+</div><div class="lab">happy reviews</div></div>
+        <div class="stat"><div class="num">100%</div><div class="lab">in-store fitting</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="testimonial-band">
+  <img class="band-img" src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1400&q=60&auto=format&fit=crop" alt="Fashion boutique background">
+  <blockquote class="reveal">"As soon as I walked in, Aniela showed me exactly what I needed — even helped find the right fit for my shape. I'll come back for every special occasion now."</blockquote>
+  <cite>— Verified customer, Google Reviews</cite>
+</div>
+
+<section id="vizita">
+  <div class="section-head reveal">
+    <span class="eyebrow">Visit Us</span>
+    <h2>Come try something on.<br>We'll have tea ready.</h2>
+  </div>
+  <div class="visit-grid">
+    <div class="reveal">
+      <div class="info-line"><span class="k">Address</span><span>Str. Napoca 3, Timișoara</span></div>
+      <div class="info-line"><span class="k">Hours</span><span>Mon–Fri 11–7, Sat 11–4</span></div>
+      <div class="info-line"><span class="k">Phone</span><span>+40 748 788 729</span></div>
+      <div class="info-line"><span class="k">Instagram</span><span>@bellaboutique.ro</span></div>
+      <a href="#" class="btn-primary" style="margin-top:36px; display:inline-flex;">Message on WhatsApp →</a>
+    </div>
+    <div class="map-block reveal">
+      <div class="map-pin"></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <h3 class="display">Ready to see it in person?</h3>
+    <a href="#vizita" class="btn-primary">Plan Your Visit →</a>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Bella Boutique, Timișoara</span>
+    <span>Free sample design — built to show what's possible for your shop</span>
+  </div>
+</footer>
+
+<a href="#" class="whatsapp-fab" aria-label="Message on WhatsApp">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="white"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.36 5.07L2 22l4.93-1.36C8.42 21.5 10.15 22 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm0 18c-1.6 0-3.1-.42-4.4-1.16l-.31-.18-3.27.9.9-3.27-.18-.31C4.02 14.78 3.6 13.42 3.6 12c0-4.64 3.76-8.4 8.4-8.4s8.4 3.76 8.4 8.4-3.76 8.4-8.4 8.4zm4.6-6.3c-.25-.13-1.48-.73-1.71-.81-.23-.08-.4-.13-.56.13-.17.25-.65.81-.8.97-.15.17-.3.18-.55.06-.25-.13-1.06-.39-2.02-1.25-.75-.66-1.25-1.48-1.4-1.73-.15-.25-.02-.38.11-.51.13-.13.29-.34.43-.5.15-.17.2-.29.3-.48.1-.2.05-.37-.03-.51-.08-.13-.6-1.44-.82-1.97-.22-.53-.44-.46-.6-.46-.16 0-.34-.02-.52-.02-.18 0-.47.07-.72.34-.25.27-.95.93-.95 2.27s.98 2.64 1.12 2.82c.13.18 1.83 2.8 4.5 3.81 2.66 1.02 2.66.68 3.14.64.48-.04 1.48-.6 1.69-1.18.2-.58.2-1.08.14-1.18-.05-.1-.23-.16-.48-.29z"/></svg>
+</a>
+
+<script>
+  // nav background on scroll
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  // scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('in'); });
+  }, {threshold:0.15});
+  reveals.forEach(el => obs.observe(el));
+</script>
+
+</body>
+</html>
